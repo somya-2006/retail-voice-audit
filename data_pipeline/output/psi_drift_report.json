@@ -1,0 +1,12 @@
+{
+  "normal_week_check": {
+    "psi_score": 0.0003,
+    "status": "STABLE",
+    "recommended_action": "Keep current segmented baselines."
+  },
+  "festive_sale_check": {
+    "psi_score": 0.7503,
+    "status": "SEASONAL_DRIFT_DETECTED",
+    "recommended_action": "Recalibrate segmented baselines to prevent seasonal false-positive flood."
+  }
+}

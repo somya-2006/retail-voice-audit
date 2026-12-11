@@ -1,0 +1,3 @@
+voice_note_id,store_id,terminal_id,cashier_id,timestamp,transcript,expected_match_status
+VN_001,STORE_01,POS_01,CASH_101,2026-11-10 13:22:00,"Counter 1 barcode scanner double-beeped on SKU_002 dairy packs during lunch rush, so I voided the duplicate scans immediately.",VERIFIED
+VN_002,STORE_02,POS_01,CASH_105,2026-11-11 17:40:00,"Customer returned a damaged bread loaf at counter 1, processed exchange.",UNMATCHED_DISTRACTOR
