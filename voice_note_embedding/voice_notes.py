@@ -2,7 +2,7 @@
 import pandas as pd
 
 # Read the CSV file
-df = pd.read_csv(r"C:\Users\Shrijoni\OneDrive\Desktop\Intelligent_Transaction_Project\synthetic_voice_notes.csv")
+df = pd.read_csv("synthetic_voice_notes.csv")
 
 print("Total Voice Notes:", len(df))
 
