@@ -1,5 +1,0 @@
-Pipeline,Supervision,TP,FP,FN,Precision (%),Recall (%),F1 (%),FPR (%),ROC-AUC,PR-AUC,Clusters,Alerts to Manager,Alert Reduction (%)
-IF + SHAP (no HDBSCAN),Unsupervised,184,27,0,87.2,100.0,93.16,0.26,1.0,0.9984,0,211,0.0
-IF + SHAP + HDBSCAN (Ours),Unsupervised,184,27,0,87.2,100.0,93.16,0.26,1.0,0.9984,12,125,40.76
-"RF + SHAP (5-fold CV, no HDBSCAN)",Supervised,184,0,0,100.0,100.0,100.0,0.0,1.0,1.0,0,184,0.0
-RF + SHAP + HDBSCAN (5-fold CV),Supervised,184,0,0,100.0,100.0,100.0,0.0,1.0,1.0,12,98,46.74
