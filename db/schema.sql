@@ -14,7 +14,7 @@ CREATE TABLE voice_embeddings (
 );
 CREATE TABLE immutable_audit_log (
   id SERIAL PRIMARY KEY,
-  transaction_id TEXT NOT NULL REFERENCES pos_transactions,
+  transaction_id TEXT NOT NULL UNIQUE REFERENCES pos_transactions,
   decision TEXT NOT NULL CHECK (decision IN ('TRUE_POSITIVE','FALSE_POSITIVE')),
   auditor TEXT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()

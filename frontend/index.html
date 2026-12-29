@@ -29,8 +29,8 @@ function Alert({a, auditor, reload}){
     try{
       for(const t of a.ids){
         const r = await fetch(`/alerts/${t}/confirm`,{method:"POST",headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({decision,auditor,confirmed:true})});
-        if(!r.ok) return window.alert("Could not save. Check the terminal.");
+          body:JSON.stringify({decision,auditor:auditor.trim(),confirmed:true})});
+        if(!r.ok && r.status!==409) return window.alert("Could not save. Check the terminal.");
       }
       reload();
     } finally { setSaving(false); }

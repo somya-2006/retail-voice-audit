@@ -33,7 +33,8 @@ def home():
 
 @app.get("/status")
 def status():
-    drift = json.loads((ROOT / "data_pipeline/output/psi_drift_report.json").read_text())
+    f = ROOT / "data_pipeline/output/psi_drift_report.json"
+    drift = json.loads(f.read_text()) if f.exists() else {}
     return {"drift": drift, "voice_ready": bool(scores()[1])}
 
 @app.get("/alerts")
@@ -52,6 +53,8 @@ def alerts():
         "SELECT transaction_id, decision FROM immutable_audit_log ORDER BY id")}
     out, groups = [], {}
     for i in sorted(flagged, key=priority):
+        if i not in info:  # not loaded into the database yet
+            continue
         cluster = ml[i]["hdbscan_cluster_id"]
         if cluster != "-1" and cluster in groups:   # same glitch: one card
             groups[cluster]["ids"].append(i)
@@ -78,8 +81,14 @@ class Decision(BaseModel):
 
 @app.post("/alerts/{tid}/confirm")
 def confirm(tid: str, d: Decision):
+    auditor = d.auditor.strip()
+    if not auditor:
+        raise HTTPException(400, "Auditor name required")
     if tid not in scores()[0]:
         raise HTTPException(404, "Unknown transaction")
-    query("INSERT INTO immutable_audit_log (transaction_id, decision, auditor) "
-          "VALUES (%s, %s, %s) RETURNING id", (tid, d.decision, d.auditor))
+    try:
+        query("INSERT INTO immutable_audit_log (transaction_id, decision, auditor) "
+              "VALUES (%s, %s, %s) RETURNING id", (tid, d.decision, auditor))
+    except psycopg.errors.UniqueViolation:
+        raise HTTPException(409, "Already audited")
     return {"saved": True}
