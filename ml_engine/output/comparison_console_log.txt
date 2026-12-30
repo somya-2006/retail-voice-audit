@@ -1,0 +1,32 @@
+
+=== MODEL COMPARISON & ABLATION SUMMARY ===
+                         Pipeline  Supervision  TP  FP  FN  Precision (%)  Recall (%)  F1 (%)  FPR (%)  ROC-AUC  PR-AUC  Clusters  Alerts to Manager  Alert Reduction (%)
+           IF + SHAP (no HDBSCAN) Unsupervised 184  27   0           87.2       100.0   93.16     0.26      1.0  0.9984         0                211                 0.00
+       IF + SHAP + HDBSCAN (Ours) Unsupervised 184  27   0           87.2       100.0   93.16     0.26      1.0  0.9984        12                125                40.76
+RF + SHAP (5-fold CV, no HDBSCAN)   Supervised 184   0   0          100.0       100.0  100.00     0.00      1.0  1.0000         0                184                 0.00
+  RF + SHAP + HDBSCAN (5-fold CV)   Supervised 184   0   0          100.0       100.0  100.00     0.00      1.0  1.0000        12                 98                46.74
+
+=== HDBSCAN CLUSTER PURITY CHECK ===
+IF + HDBSCAN: 12 clusters (12 pure), 98 burst rows -> 125 alerts (40.76% reduction)
+RF + HDBSCAN: 12 clusters (12 pure), 98 burst rows -> 98 alerts (46.74% reduction)
+
+=== TOP SHAP FEATURE IMPORTANCE (Mean |SHAP| on Flagged Rows) ===
+                        IF_mean_abs_SHAP  RF_mean_abs_SHAP
+cashier_void_count_10m            3.4692            0.2156
+is_void_or_override               2.1029            0.2032
+discount_pct                      1.2375            0.1523
+discount_zscore                   1.2077            0.0645
+price_gap                         0.8535            0.0590
+quantity                          0.5768            0.0087
+
+=== PER-ARCHETYPE DETECTION COMPARISON ===
+              Total  IF_caught  RF_caught
+archetype_id                             
+0             10348         27          0
+1                45         45         45
+2                40         40         40
+3                60         60         60
+4                35         35         35
+5                 4          4          4
+
+Saved ml_engine/output/model_comparison_summary.csv
